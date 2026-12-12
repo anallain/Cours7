@@ -11,3 +11,4 @@ whitenoise==6.12.0
 drf-nested-routers
 python-decouple
 django-sslserver
+django-filter
