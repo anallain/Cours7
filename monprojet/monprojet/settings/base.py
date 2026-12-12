@@ -186,7 +186,7 @@ CORS_ALLOWED_ORIGINS = [
         "http://127.0.0.1:5173", # Parfois nécessaire selon comment le navigateur résout localhost
         "https://localhost:5173",
         "https://127.0.0.1:5173",
-        "https://app.monprojet.com", # Frontend en production
+        #"https://app.monprojet.com", # Frontend en production
         "https://cours7-production.up.railway.app",
     ]
 
