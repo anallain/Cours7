@@ -3,6 +3,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from django.http import JsonResponse
+
 from .models import Note
 from .serializers import NoteSerializer
 from .permissions import IsOwnerOrReadOnly, HasActiveAccountStatus, HasNoteCreationQuota, IsEnterpriseSubscriber, IsEmailVerified, IsOwnerOrModerator
@@ -42,7 +44,9 @@ class NoteAnalyticsView(APIView):
         return Response(analytics_data)
 
 
-
+def railway_test(request):
+    """Une vue simple pour valider le déploiement sur Railway."""
+    return JsonResponse({"message": "API déployée avec succès sur Railway !"})
 
 
     
