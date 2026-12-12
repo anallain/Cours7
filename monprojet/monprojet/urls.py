@@ -20,7 +20,7 @@ from django.urls import path, include
     TokenObtainPairView,
     TokenRefreshView,
 )"""
-from notes.views import health_check
+from notes.views import health_check, trigger_error
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -36,4 +36,5 @@ urlpatterns = [
     path('api/', include('notes.urls')),
     path('api/', include('blog.urls')),
     path('health/', health_check, name='health_check'),
+    path('error/', trigger_error, name='trigger_error'), # Ajoutez la route de test
 ]
