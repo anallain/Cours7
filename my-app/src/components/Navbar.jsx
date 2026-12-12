@@ -19,10 +19,12 @@ const Navbar = () => {
             {/* Pour une raison inconnu, les Link ne fonctionnent pas */}
             {/* Lien visible par tous les utilisateurs connectés */}
             {/* {isAuthenticated && <Link to="/dashboard">Tableau de bord</Link>} */}
+            {isAuthenticated && <a href="/dashboard">Tableau de bord</a>}
             {/* Lien visible UNIQUEMENT par les administrateurs */}
             {/* {user && user.role === "admin" && (
                 <Link to="/admin">Panel Admin</Link>
             )} */}
+            {user && user.role === "admin" && <a href="/admin">Panel Admin</a>}
             <div style={{ marginLeft: "auto" }}>
                 {isAuthenticated ? (
                     <>
