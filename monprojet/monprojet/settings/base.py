@@ -24,15 +24,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 #SECRET_KEY = 'django-insecure-#()(top9i)w#qvu$hy*+8fa+mdxam7)*mt3d)mce782m12&u&h'
 # 2. Charger la clé secrète depuis les variables d'environnement
-SECRET_KEY = config('SECRET_KEY')
+#SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 #DEBUG = True
 # 3. Charger le mode debug. Le cast=bool force la conversion en True/False.
 # Le 'default=False' est une mesure de sécurité vitale pour la production.
-DEBUG = config('DEBUG', default=False, cast=bool)
+#DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = []
+#ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -75,6 +75,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -89,7 +90,7 @@ WSGI_APPLICATION = 'monprojet.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
+"""DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
@@ -100,7 +101,7 @@ DATABASES = {
         #'HOST': config('DB_HOST'),
         #'PORT': config('DB_PORT', cast=int), # On convertit le port en nombre entier
     }
-}
+}"""
 
 
 # Password validation
@@ -131,12 +132,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
-
-TIME_ZONE = 'UTC'
-
+LANGUAGE_CODE = 'fr-fr'
+TIME_ZONE = 'Europe/Paris'
 USE_I18N = True
-
 USE_TZ = True
 
 
@@ -144,6 +142,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Default primary key field type
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # Email
@@ -159,17 +161,17 @@ MAILERS = {
 AUTH_USER_MODEL = 'users.CustomUser'
 
 
-REST_FRAMEWORK = {
+"""REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
-}
+}"""
 
-SIMPLE_JWT = {
+"""SIMPLE_JWT = {
   # It will work instead of the default serializer(TokenObtainPairSerializer).
   "TOKEN_OBTAIN_SERIALIZER": "my_app.serializers.MyTokenObtainPairSerializer",
   # ...
-} 
+} """
 
 # Ajout de la configuration spécifique pour Simple JWT
 #SIMPLE_JWT = {
@@ -191,31 +193,31 @@ CORS_ALLOWED_ORIGINS = [
 
 # Si votre frontend doit envoyer des informations d'authentification (tokens, cookies),
 # cette option est obligatoire. Dans notre cas, c'est OUI.
-CORS_ALLOW_CREDENTIALS = True
+#CORS_ALLOW_CREDENTIALS = True
 
 # Pour être encore plus explicite, vous pouvez lister les en-têtes autorisés.
 # C'est une bonne pratique de sécurité de ne pas tout autoriser par défaut.
-CORS_ALLOW_HEADERS = [
+"""CORS_ALLOW_HEADERS = [
     'accept',
     'authorization',
     'content-type',
     'origin',
     'x-csrftoken',
     'x-requested-with',
-]
+]"""
 
 
 
-CORS_METHOD_RULES = {
+"""CORS_METHOD_RULES = {
     "http://localhost:5173": ["GET", "PUT"],
-}
+}"""
 
 
 # Active l'en-tête X-Content-Type-Options: nosniff
-SECURE_CONTENT_TYPE_NOSNIFF = True
+#SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # Indique au middleware de rediriger toutes les requêtes HTTP vers HTTPS.
-SECURE_SSL_REDIRECT = True
+#SECURE_SSL_REDIRECT = True
 
-SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+#SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
