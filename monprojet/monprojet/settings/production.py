@@ -33,7 +33,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 
-
+# ==============================================================================
+# SENTRY 
+# ==============================================================================
 
 SENTRY_DSN = os.environ.get('SENTRY_DSN')
 
