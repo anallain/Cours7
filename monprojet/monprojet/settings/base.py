@@ -10,7 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
-from decouple import config # 1. Nouvel import !
+#from decouple import config # 1. Nouvel import !
 from pathlib import Path
 from datetime import timedelta
 

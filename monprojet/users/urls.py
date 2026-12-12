@@ -1,10 +1,11 @@
 
 from django.urls import path
+#from .views import RequestPasswordResetEmailView, PasswordResetConfirmView, UserListView
 from .views import RequestPasswordResetEmailView, PasswordResetConfirmView, UserListView
 # On importe notre vue personnalisée depuis notre application users
-from users.views import MyTokenObtainPairView
+#from users.views import MyTokenObtainPairView
 # On importe toujours la vue de refresh par défaut
-from rest_framework_simplejwt.views import TokenRefreshView
+#from rest_framework_simplejwt.views import TokenRefreshView
 
 urlpatterns = [
     # ... autres urls ...

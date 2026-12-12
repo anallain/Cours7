@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+#from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .models import CustomUser
 
@@ -21,7 +21,7 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, required=True)
 
 
-class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
+"""class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
     def get_token(cls, user):
         token = super().get_token(user)
@@ -32,7 +32,7 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         # ... vous pouvez ajouter n'importe quel champ de votre modèle CustomUser ici
 
-        return token
+        return token"""
 
 
 class UserListSerializer(serializers.ModelSerializer):

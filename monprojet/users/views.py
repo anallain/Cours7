@@ -7,10 +7,11 @@ from django.core.exceptions import ValidationError
 
 from rest_framework import generics, status
 from rest_framework.response import Response
-from rest_framework_simplejwt.views import TokenObtainPairView
+#from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, IsAuthenticatedOrReadOnly
 
-from .serializers import PasswordResetRequestSerializer, PasswordResetConfirmSerializer, MyTokenObtainPairSerializer, UserListSerializer
+#from .serializers import PasswordResetRequestSerializer, PasswordResetConfirmSerializer, MyTokenObtainPairSerializer, UserListSerializer
+from .serializers import PasswordResetRequestSerializer, PasswordResetConfirmSerializer, UserListSerializer
 
 # Bonne pratique pour récupérer le modèle défini dans settings.AUTH_USER_MODEL
 User = get_user_model() 
@@ -94,12 +95,12 @@ class PasswordResetConfirmView(generics.GenericAPIView):
             )
 
 
-class MyTokenObtainPairView(TokenObtainPairView):
+'''class MyTokenObtainPairView(TokenObtainPairView):
     """
     Vue personnalisée pour l'obtention de token qui utilise notre serializer personnalisé
     pour inclure des informations supplémentaires dans le token.
     """
-    serializer_class = MyTokenObtainPairSerializer
+    serializer_class = MyTokenObtainPairSerializer'''
 
 
 
