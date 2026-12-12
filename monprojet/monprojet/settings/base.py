@@ -181,16 +181,15 @@ AUTH_USER_MODEL = 'users.CustomUser'
 #}
 
 
-CORS_ALLOWED_ORIGINS = True 
-"""[
+CORS_ALLOWED_ORIGINS = [
         "http://localhost:5173", # L'origine de votre application React en développement
         "http://127.0.0.1:5173", # Parfois nécessaire selon comment le navigateur résout localhost
         "https://localhost:5173",
         "https://127.0.0.1:5173",
-        #"https://app.monprojet.com", # Frontend en production
+        "https://app.monprojet.com", # Frontend en production
         "https://cours7-production.up.railway.app",
     ]
-"""
+
 # Si votre frontend doit envoyer des informations d'authentification (tokens, cookies),
 # cette option est obligatoire. Dans notre cas, c'est OUI.
 #CORS_ALLOW_CREDENTIALS = True
