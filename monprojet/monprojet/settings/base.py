@@ -187,6 +187,7 @@ CORS_ALLOWED_ORIGINS = [
         "https://localhost:5173",
         "https://127.0.0.1:5173",
         "https://app.monprojet.com", # Frontend en production
+        "cours7-production.up.railway.app",
     ]
 
 # Si votre frontend doit envoyer des informations d'authentification (tokens, cookies),
