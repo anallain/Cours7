@@ -7,4 +7,4 @@ router.register(r'notes', NoteViewSet, basename='note')
 urlpatterns = [
     path('', include(router.urls)),
     path('test-railway/', railway_test, name='railway_test'),
-    ]
+]
