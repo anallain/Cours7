@@ -3,7 +3,7 @@ import axios from "axios";
 // Création d'une instance Axios personnalisée.
 // Toutes les requêtes faites avec cette instance auront cette configuration de base.
 const axiosInstance = axios.create({
-    baseURL: "http://127.0.0.1:8000/api/", // L'URL de base de notre API Django
+    baseURL: `${import.meta.env.VITE_API_URL}/api`, // L'URL de base de notre API Django
     timeout: 5000, // La requête sera annulée si elle prend plus de 5 secondes
     headers: {
         "Content-Type": "application/json",
