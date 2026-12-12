@@ -1,0 +1,3 @@
+Internal Database URL
+
+postgresql://cours7_db_user:FlqTJzWy2yHjHmn7uX6EQKHjHM67T7so@dpg-dce8rnifngtc73c8gcn0-a/cours7_db

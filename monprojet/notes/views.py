@@ -1,0 +1,48 @@
+from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Note
+from .serializers import NoteSerializer
+from .permissions import IsOwnerOrReadOnly, HasActiveAccountStatus, HasNoteCreationQuota, IsEnterpriseSubscriber, IsEmailVerified, IsOwnerOrModerator
+
+
+class NoteViewSet(viewsets.ModelViewSet):
+    #permission_classes = [IsAuthenticated, HasActiveAccountStatus, IsEmailVerified, HasNoteCreationQuota]
+    permission_classes = [IsAuthenticated, IsOwnerOrModerator]
+    serializer_class = NoteSerializer
+
+    def get_queryset(self):
+        """
+        Cette méthode est surchargée pour retourner uniquement les notes
+        appartenant à l'utilisateur actuellement authentifié.
+        C'est la méthode standard pour implémenter le filtrage au niveau des listes.
+        """
+        user = self.request.user
+        return Note.objects.filter(owner=user)
+
+    # Nous allons surcharger cette méthode pour que l'owner soit défini automatiquement
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
+
+class NoteAnalyticsView(APIView):
+    permission_classes = [IsAuthenticated, IsEnterpriseSubscriber]
+
+    def get(self, request):
+        # Logique (simplifiée) pour générer des statistiques pour l'utilisateur
+        note_count = Note.objects.filter(owner=request.user).count()
+        # ... autres calculs
+        analytics_data = {
+            'user_email': request.user.email,
+            'total_notes': note_count,
+            'subscription_level': request.user.get_subscription_type_display()
+        }
+        return Response(analytics_data)
+
+
+
+
+
+    

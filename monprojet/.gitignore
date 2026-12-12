@@ -1,0 +1,4 @@
+# dans .gitignore
+
+# Ignorer le fichier contenant les secrets locaux
+.env
