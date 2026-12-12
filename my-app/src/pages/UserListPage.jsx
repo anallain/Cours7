@@ -17,7 +17,8 @@ const UserListPage = () => {
             try {
                 const response = await axios.get(
                     /* "https://localhost:8000/api/articles/", */
-                    "https://127.0.0.1:8000/api/articles/",
+                    /* "https://127.0.0.1:8000/api/articles/", */
+                    `${import.meta.env.VITE_API_URL}/api/articles/`,
                 );
                 setUsers(response.data);
             } catch (err) {
@@ -46,7 +47,7 @@ const UserListPage = () => {
         try {
             // axios.get retourne une promesse qui résout avec l'objet réponse
             const response = await axios.delete(
-                `https://127.0.0.1:8000/api/articles/${userId}/`,
+                `${import.meta.env.VITE_API_URL}/api/articles/${userId}/`,
             );
         } catch (error) {}
     };
