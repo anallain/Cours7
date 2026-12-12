@@ -13,3 +13,4 @@ python-decouple
 django-sslserver
 django-filter
 djangorestframework-simplejwt 
+sentry-sdk[django]
