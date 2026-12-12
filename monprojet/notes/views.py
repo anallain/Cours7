@@ -49,4 +49,12 @@ def railway_test(request):
     return JsonResponse({"message": "API déployée avec succès sur Railway !"})
 
 
-    
+def health_check(request):
+    """Une vue simple qui renvoie un statut de succès."""
+    return JsonResponse({"status": "ok", "message": "API is healthy"})
+
+
+
+
+
+

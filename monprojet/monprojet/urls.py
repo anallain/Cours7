@@ -20,6 +20,7 @@ from django.urls import path, include
     TokenObtainPairView,
     TokenRefreshView,
 )"""
+from notes.views import health_check
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -34,4 +35,5 @@ urlpatterns = [
     path('api/', include('users.urls')),
     path('api/', include('notes.urls')),
     path('api/', include('blog.urls')),
+    path('health/', health_check, name='health_check'),
 ]
