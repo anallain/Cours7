@@ -10,16 +10,16 @@ import * as Sentry from "@sentry/react";
 if (import.meta.env.PROD) {
     Sentry.init({
         dsn: import.meta.env.VITE_SENTRY_DSN, // On la charge depuis les variables d'env
-        /* 
+
         integrations: [
             // Cette intégration active le monitoring de performance.
             // Elle permet de voir, par exemple, combien de temps prennent les appels API.
-            Sentry.browserTracing(),
+            /*  Sentry.browserTracing(),*/
 
             // Cette intégration enregistre les sessions utilisateur où une erreur se produit.
             // C'est comme avoir une "vidéo" de ce que l'utilisateur a fait avant le bug.
             Sentry.replay(),
-        ],*/
+        ],
 
         // On configure le taux d'échantillonnage pour la performance.
         // 1.0 signifie qu'on capture 100% des transactions pour analyse.
