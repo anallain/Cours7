@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { TestComponent } from "./TestComponent";
+import TestComponent from "./TestComponent";
 
 const Navbar = () => {
     const { isAuthenticated, user, logout } = useContext(AuthContext);
@@ -26,7 +26,7 @@ const Navbar = () => {
                 <Link to="/admin">Panel Admin</Link>
             )} */}
             {user && user.role === "admin" && <a href="/admin">Panel Admin</a>}
-            <TestComponent></TestComponent>
+            <TestComponent />
             <div style={{ marginLeft: "auto" }}>
                 {isAuthenticated ? (
                     <>
