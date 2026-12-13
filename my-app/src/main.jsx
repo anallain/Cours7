@@ -23,7 +23,8 @@ if (import.meta.env.PROD) {
 
         // On configure le taux d'échantillonnage pour la performance.
         // 1.0 signifie qu'on capture 100% des transactions pour analyse.
-        traces_sample_rate: 1.0,
+        //traces_sample_rate: 1.0,
+        tracesSampleRate: 1.0,
 
         // On configure le taux d'échantillonnage pour les "replays" de session.
         replaysSessionSampleRate: 0.1,
