@@ -26,8 +26,10 @@ if (import.meta.env.PROD) {
         traces_sample_rate: 1.0,
 
         // On configure le taux d'échantillonnage pour les "replays" de session.
-        replays_session_sample_rate: 0.1, // On enregistre 10% des sessions.
-        replays_on_error_sample_rate: 1.0, // Mais on enregistre 100% des sessions où une erreur survient.
+        replaysSessionSampleRate: 0.1,
+        // replays_session_sample_rate: 0.1, // On enregistre 10% des sessions.
+        //replays_on_error_sample_rate: 1.0, // Mais on enregistre 100% des sessions où une erreur survient.
+        replaysOnErrorSampleRate: 1.0,
     });
 }
 
