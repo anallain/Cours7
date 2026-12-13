@@ -26,7 +26,7 @@ const Navbar = () => {
                 <Link to="/admin">Panel Admin</Link>
             )} */}
             {user && user.role === "admin" && <a href="/admin">Panel Admin</a>}
-            <TestComponent />
+            {/* <TestComponent/> */}
             <div style={{ marginLeft: "auto" }}>
                 {isAuthenticated ? (
                     <>
