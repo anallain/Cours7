@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@sentry/bundler-plugins": "^11.27.0",
     "@sentry/react": "^11.27.0",
     "@sentry/react-native": "^8.20.0",
     "@sentry/vite-plugin": "^11.27.0",
