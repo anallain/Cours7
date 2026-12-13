@@ -3,11 +3,11 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-/* import * as Sentry from "@sentry/react";
+import * as Sentry from "@sentry/react";
 
 // On configure Sentry UNIQUEMENT en production
 // On utilise la variable `import.meta.env.PROD`, fournie automatiquement par Vite
-if (import.meta.env.PROD) {
+/* if (import.meta.env.PROD) {
     Sentry.init({
         dsn: import.meta.env.VITE_SENTRY_DSN, // On la charge depuis les variables d'env
 
