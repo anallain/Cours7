@@ -23,11 +23,11 @@ if (import.meta.env.PROD) {
         /* 
         // On configure le taux d'échantillonnage pour la performance.
         // 1.0 signifie qu'on capture 100% des transactions pour analyse.
-        traces_sample_rate: 1.0,*/
+        traces_sample_rate: 1.0,
 
         // On configure le taux d'échantillonnage pour les "replays" de session.
         replays_session_sample_rate: 0.1, // On enregistre 10% des sessions.
-        replays_on_error_sample_rate: 1.0, // Mais on enregistre 100% des sessions où une erreur survient.
+        replays_on_error_sample_rate: 1.0, // Mais on enregistre 100% des sessions où une erreur survient.*/
     });
 }
 
