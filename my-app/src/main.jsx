@@ -8,7 +8,7 @@ import "./index.css";
 // On configure Sentry UNIQUEMENT en production
 // On utilise la variable `import.meta.env.PROD`, fournie automatiquement par Vite
 //if (import.meta.env.PROD) {
-Sentry.init({
+/* Sentry.init({
     //dsn: import.meta.env.VITE_SENTRY_DSN, // On la charge depuis les variables d'env
     dsn: "https://820105f021f9df4541723e95aa042f87@o4512590914125824.ingest.de.sentry.io/4512596472954960",
 
@@ -33,7 +33,7 @@ Sentry.init({
     //replays_on_error_sample_rate: 1.0, // Mais on enregistre 100% des sessions où une erreur survient.
     replaysOnErrorSampleRate: 1.0,
 });
-//}
+//} */
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
