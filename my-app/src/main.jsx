@@ -1,15 +1,16 @@
 // Fichier: src/main.jsx
+import * as Sentry from "@sentry/react";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import * as Sentry from "@sentry/react";
 
 // On configure Sentry UNIQUEMENT en production
 // On utilise la variable `import.meta.env.PROD`, fournie automatiquement par Vite
 //if (import.meta.env.PROD) {
 Sentry.init({
-    dsn: import.meta.env.VITE_SENTRY_DSN, // On la charge depuis les variables d'env
+    //dsn: import.meta.env.VITE_SENTRY_DSN, // On la charge depuis les variables d'env
+    dsn: "https://820105f021f9df4541723e95aa042f87@o4512590914125824.ingest.de.sentry.io/4512596472954960",
 
     integrations: [
         // Cette intégration active le monitoring de performance.
